@@ -76,8 +76,7 @@ namespace DocxTemplater
             }
             catch (System.MissingMethodException)
             {
-                result = null;
-                return false;
+                return TryInvokeEnumerableExtension(actualObject, binder.Name, args, out result);
             }
             catch (Exception e) when (e is System.Reflection.TargetInvocationException or ArgumentException or System.Reflection.TargetParameterCountException or System.Reflection.TargetException)
             {
@@ -85,6 +84,23 @@ namespace DocxTemplater
                 throw new OpenXmlTemplateException(message, e);
             }
         }
+
+        /// <summary>
+        /// Dynamic dispatch knows no extension methods, so <c>ds.Items.Count()</c> is called on <see cref="Enumerable"/> here.
+        /// </summary>
+        private static bool TryInvokeEnumerableExtension(object target, string name, object[] args, out object result)
+        {
+            try
+            {
+                return EnumerableExtensionInvoker.TryInvoke(target, name, args, out result);
+            }
+            // no overload for these arguments, or the method failed (e.g. First() on an empty sequence)
+            catch (Exception e) when (e is Microsoft.CSharp.RuntimeBinder.RuntimeBinderException or InvalidOperationException or ArgumentException or ArithmeticException)
+            {
+                throw new OpenXmlTemplateException(e.Message, e);
+            }
+        }
+
         public override bool TrySetMember(SetMemberBinder binder, object value)
         {
             return false;

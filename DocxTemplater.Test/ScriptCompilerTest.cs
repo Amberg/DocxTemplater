@@ -254,6 +254,52 @@
             Assert.That(m_scriptCompiler.CompileExpression("ds.Value.ToString()")(), Is.EqualTo("42"));
         }
 
+        [Test]
+        public void ExtensionMethodsOfEnumerableOnCollections()
+        {
+            m_modelDictionary.Add("ds", new
+            {
+                Items = new[] { new { Name = "John" }, new { Name = "Alice" } },
+                Numbers = new List<int> { 3, 1, 2, 3 },
+                Empty = new List<string>(),
+                Lookup = new Dictionary<string, int> { { "a", 1 } }
+            });
+
+            Assert.That(m_scriptCompiler.CompileExpression("ds.Items.Count()")(), Is.EqualTo(2));
+            Assert.That(m_scriptCompiler.CompileExpression("ds.Lookup.Count()")(), Is.EqualTo(1));
+            Assert.That(m_scriptCompiler.CompileExpression("ds.Numbers.Sum()")(), Is.EqualTo(9));
+            Assert.That(m_scriptCompiler.CompileExpression("ds.Numbers.Max()")(), Is.EqualTo(3));
+            Assert.That(m_scriptCompiler.CompileExpression("ds.Numbers.First()")(), Is.EqualTo(3));
+            Assert.That(m_scriptCompiler.CompileExpression("ds.Numbers.ElementAt(1)")(), Is.EqualTo(1));
+            Assert.That(m_scriptCompiler.CompileExpression("ds.Numbers.count()")(), Is.EqualTo(4), "case is ignored as for instance methods");
+            Assert.That(m_scriptCompiler.CompileExpression("ds.Empty.FirstOrDefault()")(), Is.Null);
+            Assert.That(m_scriptCompiler.CompileScript("ds.Items.Any()")());
+            Assert.That(m_scriptCompiler.CompileScript("ds.Empty.Any()")(), Is.False);
+            Assert.That(m_scriptCompiler.CompileScript("ds.Numbers.Contains(2)")());
+            Assert.That(m_scriptCompiler.CompileScript("ds.Items.Count() > 1 && ds.Numbers.Sum() == 9")());
+        }
+
+        [Test]
+        public void ExtensionMethodsOfEnumerable_InstanceMemberWins()
+        {
+            m_modelDictionary.Add("ds", new { Numbers = new List<int> { 1, 2 } });
+
+            // List<T>.Contains / the Count property, not the extension methods
+            Assert.That(m_scriptCompiler.CompileScript("ds.Numbers.Contains(2)")());
+            Assert.That(m_scriptCompiler.CompileExpression("ds.Numbers.Count")(), Is.EqualTo(2));
+        }
+
+        [Test]
+        public void ExtensionMethodsOfEnumerable_ErrorsAreTemplateExceptions()
+        {
+            m_modelDictionary.Add("ds", new { Empty = new List<string>(), Numbers = new List<int> { 1 }, Single = new { Name = "x" } });
+
+            Assert.Throws<OpenXmlTemplateException>(() => m_scriptCompiler.CompileExpression("ds.Empty.First()")());
+            Assert.Throws<OpenXmlTemplateException>(() => m_scriptCompiler.CompileExpression("ds.Numbers.ElementAt('x')")());
+            Assert.Throws<OpenXmlTemplateException>(() => m_scriptCompiler.CompileExpression("ds.Numbers.NoSuchMethod()")());
+            Assert.Throws<OpenXmlTemplateException>(() => m_scriptCompiler.CompileExpression("ds.Single.Count()")(), "not a collection");
+        }
+
         private class TestMethodModel
         {
             public string SayHello(string name)
