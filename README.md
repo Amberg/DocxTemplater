@@ -27,6 +27,37 @@ The generated word document will contain:
 This Text: Some Text - will be replaced
 ```
 
+### Quick Reference Examples
+
+| Syntax                                                   | Description                                                                                     |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `{{SomeVar}}`                                            | Simple Variable replacement.                                                                    |
+| `{?{someVar > 5}}...{{:}}...{{/}}`                       | Conditional blocks.                                                                             |
+| `{{#Items}}...{{Items.Name}} ... {{/Items}}`             | Text block bound to collection of complex items.                                                |
+| `{{#Items}}...{{.Name}} ... {{/Items}}`                  | Same as above with dot notation - implicit iterator.                                            |
+| `{{#Items}}...{{.}:toUpper} ... {{/Items}}`              | A list of string all upper case - dot notation.                                                 |
+| `{{#Items}}{{.}}{{:s:}},{{/Items}}`                      | A list of strings comma separated - dot notation.                                               |
+| `{{SomeString}:ToUpper()}`                               | Variable with formatter to upper.                                                               |
+| `{{SomeDate}:Format('MM/dd/yyyy')}`                      | Date variable with formatting.                                                                  |
+| `{?{!.IsHw && .Name.Contains('Item')}}...{{}}`           | Logical Expression with string operation. Careful; Word Replaces `'` with `‘` and `"` with `”`. |
+| `{{SomeDate}:F('MM/dd/yyyy')}`                           | Date variable with formatting - short syntax.                                                   |
+| `{{(1 + 2)}}`                                            | Evaluate simple math expressions.                                                               |
+| `{{(ds.Name.ToUpper() + "!")}}`                          | Expressions with variables and string operations.                                               |
+| `{{(ds.Val?.ToString() ?? "N/A")}}`                      | Expressions with null-conditional and coalescing operators.                                     |
+| `{{(ds.Price * 1.19)}:f(c)}`                             | Expressions with calculations and formatters.                                                   |
+| `{{(ds.Items[0].Name)}}`                                 | Expressions with array / list / dictionary index access.                                        |
+| `{{SomeBytes}:img()}`                                    | Image Formatter for image data.                                                                 |
+| `{{SomeHtmlString}:html()}`                              | Inserts HTML string into the word document.                                                     |
+| `{{ds}:template('ds.SubDocument')}`                      | Inserts another docx document (or OpenXML fragment) at the placeholder position.               |
+| `{{@i:ItemCount}}...{{i}}...{{/}}`                       | Range loop that repeats its content `ItemCount` times.                                          |
+| `{{@i:3}}...{{i}}...{{/}}`                               | Range loop with a fixed count; `i` takes the values 0, 1, 2.                                    |
+| `{{#Items}}{?{Items._Idx % 2 == 0}}{{.}}{{/}}{{/Items}}` | Renders every second item in a list.                                                            |
+| `{{#switch: SomeVar}}{{#case: 'A'}}...{{/}}{{#default}}...{{/}}{{/}}` | Evaluates switch cases and renders the matching block. there is a short syntax too                                          |
+| `{{:ignore}} ... {{/:ignore}}`                           | Ignore DocxTemplater syntax, which is helpful around a Table of Contents.                       |
+| `{{:break}}`                                             | Insert a line break after this keyword block.                                                   |
+| `{{:PageBreak}}`                                         | Start a new page after this keyword block.                                                      |
+| `{{:SectionBreak}}`                                      | Start a new "Section Break" on the next page after this keyword block.                          |
+
 ### Install DocxTemplater via NuGet
 
 To include DocxTemplater in your project, you can [install it directly from NuGet](https://www.nuget.org/packages/DocxTemplater).
@@ -61,9 +92,9 @@ Migration note: the `DocxTemplater.Images.ImageSharp` package is discontinued. `
 ## Table of Contents
 
 - [Quickstart](#quickstart)
+  - [Quick Reference Examples](#quick-reference-examples)
 - [Features](#features)
 - [Placeholder Syntax](#placeholder-syntax)
-  - [Quick Reference Examples](#quick-reference-examples)
   - [Collections](#collections)
   - [Range Loops](#range-loops)
   - [Chart Data binding](#chart-data-binding)
@@ -115,36 +146,6 @@ A placeholder can consist of three parts: `{{property:formatter(arguments)}}`
 The syntax is case insensitive. This includes property paths, the model prefixes passed to `BindModel` and the loop variables - `{{customerDetails.Name}}` resolves a model bound as `BindModel("CustomerDetails", ...)`.
 Because prefixes are matched case-insensitively, two models whose prefixes differ only in casing cannot be bound at the same time.
 
-### Quick Reference Examples
-
-| Syntax                                                   | Description                                                                                     |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `{{SomeVar}}`                                            | Simple Variable replacement.                                                                    |
-| `{?{someVar > 5}}...{{:}}...{{/}}`                       | Conditional blocks.                                                                             |
-| `{{#Items}}...{{Items.Name}} ... {{/Items}}`             | Text block bound to collection of complex items.                                                |
-| `{{#Items}}...{{.Name}} ... {{/Items}}`                  | Same as above with dot notation - implicit iterator.                                            |
-| `{{#Items}}...{{.}:toUpper} ... {{/Items}}`              | A list of string all upper case - dot notation.                                                 |
-| `{{#Items}}{{.}}{{:s:}},{{/Items}}`                      | A list of strings comma separated - dot notation.                                               |
-| `{{SomeString}:ToUpper()}`                               | Variable with formatter to upper.                                                               |
-| `{{SomeDate}:Format('MM/dd/yyyy')}`                      | Date variable with formatting.                                                                  |
-| `{?{!.IsHw && .Name.Contains('Item')}}...{{}}`           | Logical Expression with string operation. Careful; Word Replaces `'` with `‘` and `"` with `”`. |
-| `{{SomeDate}:F('MM/dd/yyyy')}`                           | Date variable with formatting - short syntax.                                                   |
-| `{{(1 + 2)}}`                                            | Evaluate simple math expressions.                                                               |
-| `{{(ds.Name.ToUpper() + "!")}}`                          | Expressions with variables and string operations.                                               |
-| `{{(ds.Val?.ToString() ?? "N/A")}}`                      | Expressions with null-conditional and coalescing operators.                                     |
-| `{{(ds.Price * 1.19)}:f(c)}`                             | Expressions with calculations and formatters.                                                   |
-| `{{(ds.Items[0].Name)}}`                                 | Expressions with array / list / dictionary index access.                                        |
-| `{{SomeBytes}:img()}`                                    | Image Formatter for image data.                                                                 |
-| `{{SomeHtmlString}:html()}`                              | Inserts HTML string into the word document.                                                     |
-| `{{ds}:template('ds.SubDocument')}`                      | Inserts another docx document (or OpenXML fragment) at the placeholder position.               |
-| `{{@i:ItemCount}}...{{i}}...{{/}}`                       | Range loop that repeats its content `ItemCount` times.                                          |
-| `{{@i:3}}...{{i}}...{{/}}`                               | Range loop with a fixed count; `i` takes the values 0, 1, 2.                                    |
-| `{{#Items}}{?{Items._Idx % 2 == 0}}{{.}}{{/}}{{/Items}}` | Renders every second item in a list.                                                            |
-| `{{#switch: SomeVar}}{{#case: 'A'}}...{{/}}{{#default}}...{{/}}{{/}}` | Evaluates switch cases and renders the matching block. there is a short syntax too                                          |
-| `{{:ignore}} ... {{/:ignore}}`                           | Ignore DocxTemplater syntax, which is helpful around a Table of Contents.                       |
-| `{{:break}}`                                             | Insert a line break after this keyword block.                                                   |
-| `{{:PageBreak}}`                                         | Start a new page after this keyword block.                                                      |
-| `{{:SectionBreak}}`                                      | Start a new "Section Break" on the next page after this keyword block.                          |
 ---
 ### Collections
 
