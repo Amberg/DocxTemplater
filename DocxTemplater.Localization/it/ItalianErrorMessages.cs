@@ -26,7 +26,7 @@ namespace DocxTemplater.Localization
                 [TemplateErrorCode.PropertyNotFound] = "Proprietà {0} non trovata in {1}",
                 [TemplateErrorCode.PropertyNotFoundInParentScope] = "Proprietà {0} non trovata nell'ambito superiore",
                 [TemplateErrorCode.PropertyNotFoundOnCollection] = "Proprietà '{0}' non trovata nella raccolta di tipo '{1}'",
-                [TemplateErrorCode.PropertyNotFoundOnType] = "Proprietà '{0}' non trovata in '{1}' di tipo '{2}'",
+                [TemplateErrorCode.PropertyNotFoundOnType] = "Proprietà '{0}' non trovata in '{1}'",
                 [TemplateErrorCode.NotEnumerable] = "'{0}' non è una raccolta - il valore è di tipo {1}",
                 [TemplateErrorCode.RangeCountNotNumeric] = "'{0}' non è un numero intero - il valore '{1}' non può essere interpretato come numero intero",
                 [TemplateErrorCode.RangeCountNotNumericOrEnumerable] = "'{0}' non è né un numero intero né una raccolta - il valore è di tipo {1}",

@@ -171,7 +171,7 @@ namespace DocxTemplater.Text.Test
         public void HighlightErrorsInHtml()
         {
             var result = Process("<p>Hello {{ds.Missing}}</p>", Html(BindingErrorHandling.HighlightErrorsInDocument));
-            var expectedError = $"Property 'Missing' not found in 'ds.Missing' of type '{typeof(Person)}'";
+            var expectedError = "Property 'Missing' not found in 'ds.Missing'";
             Assert.Multiple(() =>
             {
                 Assert.That(result.Text, Does.StartWith("<div style=\"color:#ff0000;font-weight:bold\">Property &#39;Missing&#39; not found"));
