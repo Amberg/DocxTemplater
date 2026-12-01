@@ -26,7 +26,7 @@ namespace DocxTemplater.Localization
                 [TemplateErrorCode.PropertyNotFound] = "Eigenschaft {0} nicht gefunden in {1}",
                 [TemplateErrorCode.PropertyNotFoundInParentScope] = "Eigenschaft {0} nicht gefunden im übergeordneten Bereich",
                 [TemplateErrorCode.PropertyNotFoundOnCollection] = "Eigenschaft '{0}' auf der Auflistung vom Typ '{1}' nicht gefunden",
-                [TemplateErrorCode.PropertyNotFoundOnType] = "Eigenschaft '{0}' nicht gefunden in '{1}' vom Typ '{2}'",
+                [TemplateErrorCode.PropertyNotFoundOnType] = "Eigenschaft '{0}' nicht gefunden in '{1}'",
                 [TemplateErrorCode.NotEnumerable] = "'{0}' ist keine Auflistung - der Wert ist vom Typ {1}",
                 [TemplateErrorCode.RangeCountNotNumeric] = "'{0}' ist keine ganze Zahl - der Wert '{1}' kann nicht als ganze Zahl interpretiert werden",
                 [TemplateErrorCode.RangeCountNotNumericOrEnumerable] = "'{0}' ist weder eine ganze Zahl noch eine Auflistung - der Wert ist vom Typ {1}",

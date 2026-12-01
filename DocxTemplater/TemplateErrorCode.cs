@@ -30,7 +30,7 @@ namespace DocxTemplater
         /// <summary>A property was accessed on a collection. {0}: variable name, {1}: type of the collection</summary>
         PropertyNotFoundOnCollection,
 
-        /// <summary>A CLR property does not exist on the model. {0}: property name, {1}: variable name, {2}: type of the model</summary>
+        /// <summary>A CLR property does not exist on the model. {0}: property name, {1}: variable name, {2}: type of the model (an argument only: the message is read by template authors)</summary>
         PropertyNotFoundOnType,
 
         /// <summary>A loop variable is not enumerable. {0}: variable name, {1}: type of the value</summary>

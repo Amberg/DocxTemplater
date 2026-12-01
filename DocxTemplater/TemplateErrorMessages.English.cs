@@ -17,7 +17,7 @@ namespace DocxTemplater
                 [TemplateErrorCode.PropertyNotFound] = "Property {0} not found in {1}",
                 [TemplateErrorCode.PropertyNotFoundInParentScope] = "Property {0} not found in parent scope",
                 [TemplateErrorCode.PropertyNotFoundOnCollection] = "Property '{0}' on collection of type '{1}' not found",
-                [TemplateErrorCode.PropertyNotFoundOnType] = "Property '{0}' not found in '{1}' of type '{2}'",
+                [TemplateErrorCode.PropertyNotFoundOnType] = "Property '{0}' not found in '{1}'",
                 [TemplateErrorCode.NotEnumerable] = "'{0}' is not enumerable - it is of type {1}",
                 [TemplateErrorCode.RangeCountNotNumeric] = "'{0}' is not an integer - its value '{1}' cannot be parsed to an integer",
                 [TemplateErrorCode.RangeCountNotNumericOrEnumerable] = "'{0}' is not an integer or enumerable - it is of type {1}",
